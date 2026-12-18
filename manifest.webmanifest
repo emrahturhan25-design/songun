@@ -1,0 +1,17 @@
+{
+  "name": "Son Gün – Hiçbir tarihi kaçırma",
+  "short_name": "Son Gün",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fa",
+  "theme_color": "#10263d",
+  "description": "Garanti, iade, fatura ve önemli tarihlerini takip et.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
