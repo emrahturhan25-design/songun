@@ -72,6 +72,9 @@
         </div>
         <button class="primary" id="homeAdd">＋ Yeni kayıt ekle</button>
       </div>
+      <div class="section-head"><h2>Hatırlatmalar</h2><span class="count" id="alertCount">0 bildirim</span></div>
+      <div class="list" id="alertList"></div>
+      <div class="small" style="margin:8px 3px 0">Hatırlatmalar uygulamayı açtığında güncellenir. Bu sürüm arka planda zamanlanmış bildirim göndermez.</div>
       <div class="section-head"><h2>Bugün sona erenler</h2><span class="count" id="todayCount">0 kayıt</span></div>
       <div class="list" id="todayList"></div>
       <div class="section-head"><h2>Yaklaşanlar</h2><span class="count" id="upcomingBadge">0 kayıt</span></div>
@@ -165,6 +168,17 @@
     listInto('todayList',todayItems,'Bugün sona eren kayıt yok.');
     listInto('upcomingList',future.slice(0,6),'Yaklaşan kayıt yok.');
     listInto('expiredList',past.slice(0,6),'Süresi geçen kayıt yok.');
+    const alerts=[];
+    sorted.forEach(r=>{
+      const n=remaining(r);
+      const milestones=[30,7,1,0];
+      if(milestones.includes(n)){
+        const label=n===0?'Bugün son gün':`${n} gün kaldı`;
+        alerts.push({r,n,label});
+      }
+    });
+    $('alertCount').textContent=alerts.length+' hatırlatma';
+    $('alertList').innerHTML=alerts.length?alerts.map(({r,n,label})=>`<button class=\"item\" data-id=\"${r.id}\"><span class=\"symbol\">◷</span><span class=\"item-main\"><span class=\"item-title\">${escapeHtml(r.title)}</span><span class=\"item-sub\">${escapeHtml(r.category)} · ${label}</span></span><span class=\"remaining ${n===0?'today':''}\">${n===0?'Bugün':label}</span></button>`).join(''):`<div class=\"empty\">Şu anda 30, 7, 1 gün veya son gün eşiğinde kayıt yok.</div>`;
     const q=$('searchInput').value.trim().toLocaleLowerCase('tr-TR'), mode=$('sortSelect').value;
     let all=records.filter(r=>(r.title+' '+r.category+' '+(r.description||'')).toLocaleLowerCase('tr-TR').includes(q));
     all.sort((a,b)=>mode==='az'?a.title.localeCompare(b.title,'tr'):mode==='far'?b.endDate.localeCompare(a.endDate):a.endDate.localeCompare(b.endDate));
